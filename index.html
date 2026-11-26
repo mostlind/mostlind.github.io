@@ -1,3 +1,1000 @@
-<h1>Something Something LLC</h1>
-<p>This is the website for Something Something LLC</p>
-<p>Something Something LLC builds <a href="http://vesseljournal.com">Vessel Journal</a></p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Something Something Studios — Support Local Software</title>
+    <meta
+      name="description"
+      content="Something Something Studios is an independent software studio in Austin, TX. Product engineering, applied AI, and cloud infrastructure from Matthew Ostlind."
+    />
+    <meta property="og:title" content="Something Something Studios" />
+    <meta
+      property="og:description"
+      content="Support Local Software. An independent software studio in Austin, TX."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23fbf7f0'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #fbf7f0;
+        --bg-alt: #f3ecdf;
+        --ink: #1c1917;
+        --ink-soft: #57534e;
+        --ink-faint: #8a837b;
+        --line: #e4dccd;
+        --accent: #c2410c;
+        --accent-dark: #9a3412;
+        --card: #ffffff;
+        --serif:
+          "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif,
+          serif;
+        --sans:
+          ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        --max: 1080px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(251, 247, 240, 0.88);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      header .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+
+      .wordmark {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: 19px;
+        text-decoration: none;
+        letter-spacing: -0.01em;
+      }
+
+      .wordmark span {
+        color: var(--accent);
+      }
+
+      nav {
+        display: flex;
+        gap: 28px;
+        align-items: center;
+      }
+
+      nav a {
+        text-decoration: none;
+        font-size: 15px;
+        color: var(--ink-soft);
+      }
+
+      nav a:hover {
+        color: var(--ink);
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          color 0.15s;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-dark);
+      }
+
+      .btn-ghost {
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--ink-faint);
+      }
+
+      nav .btn {
+        padding: 8px 16px;
+        color: #fff;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 110px 0 96px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(48rem 28rem at 85% -10%, #fde2cc, transparent 70%),
+          radial-gradient(30rem 22rem at -5% 110%, #efe4cf, transparent 70%);
+        pointer-events: none;
+      }
+
+      .hero .wrap {
+        position: relative;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent-dark);
+      }
+
+      .eyebrow .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .hero h1 {
+        font-family: var(--serif);
+        font-size: clamp(48px, 8vw, 92px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin: 22px 0 0;
+        font-weight: 700;
+      }
+
+      .hero h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .hero p.lede {
+        max-width: 620px;
+        font-size: 20px;
+        color: var(--ink-soft);
+        margin: 28px 0 36px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .hero-meta {
+        margin-top: 56px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 36px;
+        font-size: 15px;
+        color: var(--ink-faint);
+      }
+
+      .hero-meta strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* Sections */
+      section {
+        padding: 96px 0;
+      }
+
+      section.alt {
+        background: var(--bg-alt);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-head {
+        max-width: 640px;
+        margin-bottom: 48px;
+      }
+
+      .section-head .label {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent-dark);
+      }
+
+      h2 {
+        font-family: var(--serif);
+        font-size: clamp(32px, 4.5vw, 44px);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin: 10px 0 14px;
+      }
+
+      .section-head p {
+        color: var(--ink-soft);
+        margin: 0;
+      }
+
+      /* Services */
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 20px;
+      }
+
+      .service {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 28px 24px;
+      }
+
+      .service .num {
+        font-family: var(--serif);
+        font-size: 15px;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .service h3 {
+        font-size: 19px;
+        margin: 10px 0 8px;
+      }
+
+      .service p {
+        margin: 0;
+        font-size: 15.5px;
+        color: var(--ink-soft);
+      }
+
+      /* Products */
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+        gap: 24px;
+      }
+
+      .product {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .product-art {
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .product-art.vessel {
+        background: linear-gradient(
+          135deg,
+          #1e3a5f 0%,
+          #2f6f8f 60%,
+          #7fb5c9 100%
+        );
+      }
+
+      .product-art.storypress {
+        background: linear-gradient(
+          135deg,
+          #f6d8b8 0%,
+          #f2b8c6 55%,
+          #c9a7e8 100%
+        );
+      }
+
+      .product-art .mark {
+        font-family: var(--serif);
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .product-art.vessel .mark {
+        color: #f1f7fa;
+      }
+
+      .product-art.storypress .mark {
+        color: #3b1d3a;
+      }
+
+      .product-body {
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+
+      .product-body .kicker {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+      }
+
+      .product-body h3 {
+        font-family: var(--serif);
+        font-size: 28px;
+        margin: 6px 0 12px;
+      }
+
+      .product-body p {
+        margin: 0 0 16px;
+        color: var(--ink-soft);
+      }
+
+      .product-body ul {
+        margin: 0 0 20px;
+        padding-left: 18px;
+        color: var(--ink-soft);
+        font-size: 15.5px;
+      }
+
+      .product-body li + li {
+        margin-top: 6px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 24px;
+      }
+
+      .tag {
+        font-size: 12.5px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--bg-alt);
+        border: 1px solid var(--line);
+        color: var(--ink-soft);
+      }
+
+      .product-links {
+        margin-top: auto;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .product-links .btn {
+        padding: 10px 18px;
+        font-size: 14px;
+      }
+
+      /* Background / experience */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 56px;
+      }
+
+      .stat {
+        border-top: 2px solid var(--ink);
+        padding-top: 16px;
+      }
+
+      .stat .big {
+        font-family: var(--serif);
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+
+      .stat .small {
+        margin-top: 8px;
+        font-size: 15px;
+        color: var(--ink-soft);
+      }
+
+      .timeline {
+        border-top: 1px solid var(--line);
+      }
+
+      .role {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 24px;
+        padding: 28px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .role .when {
+        font-size: 15px;
+        color: var(--ink-faint);
+      }
+
+      .role .when strong {
+        display: block;
+        color: var(--ink);
+        font-size: 17px;
+        font-weight: 600;
+      }
+
+      .role p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 15.5px;
+      }
+
+      .skills {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px 32px;
+        font-size: 15px;
+        color: var(--ink-soft);
+      }
+
+      .skills strong {
+        display: block;
+        color: var(--ink);
+        margin-bottom: 2px;
+      }
+
+      /* Local */
+      .local {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 56px;
+        align-items: center;
+      }
+
+      .local p {
+        color: var(--ink-soft);
+      }
+
+      .local-card {
+        background: var(--ink);
+        color: var(--bg);
+        border-radius: 20px;
+        padding: 36px;
+      }
+
+      .local-card .big {
+        font-family: var(--serif);
+        font-size: 34px;
+        line-height: 1.15;
+        margin: 0 0 14px;
+      }
+
+      .local-card p {
+        color: #d6d0c6;
+        margin: 0;
+        font-size: 15.5px;
+      }
+
+      /* Contact */
+      .contact {
+        text-align: center;
+      }
+
+      .contact h2 {
+        font-size: clamp(40px, 6vw, 64px);
+      }
+
+      .contact p {
+        color: var(--ink-soft);
+        max-width: 560px;
+        margin: 0 auto 32px;
+      }
+
+      .contact .links {
+        margin-top: 28px;
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        flex-wrap: wrap;
+        font-size: 15px;
+      }
+
+      .contact .links a {
+        color: var(--ink-soft);
+        text-decoration: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .contact .links a:hover {
+        color: var(--ink);
+        border-color: var(--ink);
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 28px 0;
+        font-size: 14px;
+        color: var(--ink-faint);
+      }
+
+      footer .wrap {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      @media (max-width: 760px) {
+        nav a:not(.btn) {
+          display: none;
+        }
+
+        .hero {
+          padding: 72px 0 64px;
+        }
+
+        section {
+          padding: 72px 0;
+        }
+
+        .role {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+
+        .local {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a href="#" class="wordmark"
+          >Something Something <span>Studios</span></a
+        >
+        <nav>
+          <a href="#services">Services</a>
+          <a href="#products">Products</a>
+          <a href="#background">Background</a>
+          <a href="#contact" class="btn btn-primary">Get in touch</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div class="eyebrow">
+            <span class="dot"></span>Independent software studio &middot;
+            Austin, TX
+          </div>
+          <h1>Support <em>Local</em><br />Software.</h1>
+          <p class="lede">
+            Something Something Studios is the independent practice of Matthew
+            Ostlind &mdash; a software engineer with 10+ years building
+            full-stack products, cloud infrastructure, and applied AI. I work
+            directly with founders and small teams to design, build, and ship
+            software that holds up in production.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Start a project</a>
+            <a href="#products" class="btn btn-ghost">See what I've built</a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>10+ years</strong> shipping software</div>
+            <div>
+              <strong>$5M</strong> first-year revenue from a gen AI feature
+            </div>
+            <div>
+              <strong>1M+</strong> orders a year on platforms I maintain
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="alt">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="label">Services</div>
+            <h2>One engineer, the whole stack.</h2>
+            <p>
+              No hand-offs between an agency's sales team and whoever actually
+              writes the code. You work with the person building it, from first
+              sketch through launch and beyond.
+            </p>
+          </div>
+          <div class="grid-4">
+            <div class="service">
+              <div class="num">01</div>
+              <h3>Product builds</h3>
+              <p>
+                Web apps, iOS apps, and the backends behind them. React,
+                Next.js, SwiftUI, Node, and Python &mdash; taken from idea to
+                something real people use.
+              </p>
+            </div>
+            <div class="service">
+              <div class="num">02</div>
+              <h3>Applied AI</h3>
+              <p>
+                LLM features that earn their keep: image generation,
+                classification and moderation, RAG, tool calling, and the evals
+                to prove they work.
+              </p>
+            </div>
+            <div class="service">
+              <div class="num">03</div>
+              <h3>Cloud &amp; infrastructure</h3>
+              <p>
+                GCP and AWS, Docker, Kubernetes, Terraform, and CI/CD pipelines
+                that make deploys boring in the best way.
+              </p>
+            </div>
+            <div class="service">
+              <div class="num">04</div>
+              <h3>Modernize &amp; untangle</h3>
+              <p>
+                Migrations, data pipelines, and splitting services out of shared
+                databases &mdash; without taking the running system down.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="products">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="label">From the studio</div>
+            <h2>Built by the studio.</h2>
+            <p>
+              The studio builds and runs its own products, end to end &mdash;
+              design, AI, infrastructure, payments, and fulfillment. Same
+              approach, applied to your project.
+            </p>
+          </div>
+          <div class="products">
+            <article class="product">
+              <div class="product-art vessel">
+                <span class="mark">Vessel</span>
+              </div>
+              <div class="product-body">
+                <div class="kicker">iOS &middot; AI journaling</div>
+                <h3>Vessel Journal</h3>
+                <p>
+                  A journal that helps you make sense of your own life. Write,
+                  talk, or snap a photo, and Vessel turns raw entries into
+                  structured, searchable reflections.
+                </p>
+                <ul>
+                  <li>
+                    Daily, weekly, and monthly summaries so years of context
+                    stay fast and affordable
+                  </li>
+                  <li>
+                    Recurring themes surfaced across entries, with a detail view
+                    for each
+                  </li>
+                  <li>Text, image, and audio input</li>
+                </ul>
+                <div class="tags">
+                  <span class="tag">SwiftUI</span>
+                  <span class="tag">Python</span>
+                  <span class="tag">Postgres</span>
+                  <span class="tag">Cloud Run</span>
+                  <span class="tag">Gemini</span>
+                </div>
+                <div class="product-links">
+                  <a
+                    class="btn btn-primary"
+                    href="https://vesseljournal.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >vesseljournal.com</a
+                  >
+                  <a
+                    class="btn btn-ghost"
+                    href="https://apps.apple.com/us/app/vessel-journal/id6746053292"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >App Store</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="product">
+              <div class="product-art storypress">
+                <span class="mark">Storypress</span>
+              </div>
+              <div class="product-body">
+                <div class="kicker">
+                  Web &middot; AI illustration &middot; Print
+                </div>
+                <h3>Storypress</h3>
+                <p>
+                  Turns a trip, a wedding, or a whole year into an illustrated
+                  hardcover storybook &mdash; printed and shipped to your door.
+                </p>
+                <ul>
+                  <li>
+                    A conversational interview gathers the story in your own
+                    words
+                  </li>
+                  <li>
+                    Twelve original illustrations with consistent characters and
+                    one art style
+                  </li>
+                  <li>
+                    Print-ready PDFs, payments, and print-on-demand fulfillment,
+                    fully automated
+                  </li>
+                </ul>
+                <div class="tags">
+                  <span class="tag">Next.js</span>
+                  <span class="tag">Supabase</span>
+                  <span class="tag">Gemini</span>
+                  <span class="tag">Redis + BullMQ</span>
+                  <span class="tag">Stripe</span>
+                  <span class="tag">Lulu Direct</span>
+                </div>
+                <div class="product-links">
+                  <a
+                    class="btn btn-primary"
+                    href="https://dev.storypress.me"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >dev.storypress.me</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="background" class="alt">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="label">Background</div>
+            <h2>A decade of production software.</h2>
+            <p>
+              Before and alongside the studio, I've built and maintained systems
+              for retailers, delivery platforms, consultancies, and Fortune 500
+              clients.
+            </p>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="big">$5M</div>
+              <div class="small">
+                First-year revenue from a customer-facing generative AI feature
+                I designed and shipped
+              </div>
+            </div>
+            <div class="stat">
+              <div class="big">1M+</div>
+              <div class="small">
+                Orders a year through the product customization platform I
+                maintain
+              </div>
+            </div>
+            <div class="stat">
+              <div class="big">78M</div>
+              <div class="small">
+                Records moved through a multithreaded ELT pipeline
+              </div>
+            </div>
+            <div class="stat">
+              <div class="big">&lt;1s</div>
+              <div class="small">
+                Latency on a live operations dashboard built on Kafka and
+                WebSockets
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <div class="role">
+              <div class="when"><strong>YETI</strong>2023 &ndash; Present</div>
+              <div>
+                <p>
+                  Maintain the product customization platform through major
+                  launches and holiday traffic. Shipped a generative AI
+                  customization feature, rebuilt the preview UI on real-time
+                  HTML Canvas, and built an LLM classification system with evals
+                  to catch unsafe or off-brand content.
+                </p>
+              </div>
+            </div>
+            <div class="role">
+              <div class="when">
+                <strong>Favor Delivery</strong>2021 &ndash; 2023
+              </div>
+              <div>
+                <p>
+                  Built a real-time metrics dashboard and led a small team
+                  building a live driver map. Migrated a running service from
+                  Scala to Kotlin and onto its own database.
+                </p>
+              </div>
+            </div>
+            <div class="role">
+              <div class="when"><strong>Umbrage</strong>2020 &ndash; 2021</div>
+              <div>
+                <p>
+                  Moved clients onto ECS, Docker, and GitLab CI; built an
+                  internal AWS platform on Terraform and Kubernetes; helped
+                  adopt TimescaleDB. Spoke at DevOps Days Houston.
+                </p>
+              </div>
+            </div>
+            <div class="role">
+              <div class="when">
+                <strong>Accenture</strong>2018 &ndash; 2020
+              </div>
+              <div>
+                <p>
+                  Led a team of four frontend engineers for Fortune 500 clients,
+                  and led data modeling and GraphQL backend work for an offshore
+                  drilling maintenance app.
+                </p>
+              </div>
+            </div>
+            <div class="role">
+              <div class="when">
+                <strong>Culture Pilot</strong>2016 &ndash; 2018
+              </div>
+              <div>
+                <p>
+                  Built websites for local businesses and a custom site builder
+                  on headless WordPress and React.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="skills">
+            <div>
+              <strong>Languages</strong>TypeScript, Python, JavaScript, SQL,
+              Kotlin, Swift, Scala
+            </div>
+            <div>
+              <strong>Web</strong>React, Next.js, Node.js, GraphQL, REST, HTML
+              Canvas
+            </div>
+            <div>
+              <strong>Data</strong>Postgres, BigQuery, Firestore, Redis, Kafka,
+              InfluxDB, TimescaleDB
+            </div>
+            <div>
+              <strong>Infrastructure</strong>GCP, AWS, Azure, Kubernetes,
+              Terraform, CI/CD
+            </div>
+            <div>
+              <strong>Applied AI</strong>LLM apps, RAG, embeddings &amp; vector
+              search, tool calling, evals
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap local">
+          <div>
+            <div class="section-head" style="margin-bottom: 0">
+              <div class="label">Why local</div>
+              <h2>Your developer should be able to meet you for coffee.</h2>
+              <p>
+                Based in Austin, TX. Good software comes from understanding the
+                business behind it, and that's easier across a table than across
+                time zones. Happy to work remotely too &mdash; but if you're in
+                Austin, let's meet.
+              </p>
+            </div>
+          </div>
+          <div class="local-card">
+            <p class="big">Built in Austin, TX.</p>
+            <p>
+              Available for select independent projects: new builds, AI
+              features, infrastructure work, and technical advising for
+              early-stage teams.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="alt contact">
+        <div class="wrap">
+          <div class="section-head" style="margin: 0 auto">
+            <div class="label">Contact</div>
+            <h2>Let's build something.</h2>
+          </div>
+          <p>
+            Tell me a little about what you're working on and I'll get back to
+            you.
+          </p>
+          <a
+            class="btn btn-primary"
+            href="mailto:matt@somethingsomething.io?subject=Project%20inquiry%20%E2%80%94%20Something%20Something%20Studios"
+            >matt@somethingsomething.io</a
+          >
+          <div class="links">
+            <a
+              href="https://linkedin.com/in/mostlind"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn</a
+            >
+            <a
+              href="https://github.com/mostlind"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>&copy; 2026 Something Something Studios</div>
+        <div>Austin, TX</div>
+      </div>
+    </footer>
+  </body>
+</html>
